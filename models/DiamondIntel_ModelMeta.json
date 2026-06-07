@@ -1,0 +1,65 @@
+{
+  "project": "Diamond Intel",
+  "target": "LogPrice",
+  "log_transform": "ln(price)",
+  "drop_predictors": [
+    "Price",
+    "LogPrice"
+  ],
+  "models": {
+    "full": {
+      "joblib_path": "/content/drive/MyDrive/Diamond Dataset/Datasets/DiamondIntel_CatBoost_FULL_COPY.joblib",
+      "cbm_path": "/content/drive/MyDrive/Diamond Dataset/Datasets/DiamondIntel_CatBoost_FULL_COPY.cbm",
+      "expects_features": "ALL columns except Price and LogPrice",
+      "prediction_interval": {
+        "q90_log": 0.10451625873206337,
+        "q95_log": 0.1414864897466198,
+        "empirical_cov90": 0.9,
+        "empirical_cov95": 0.95
+      }
+    },
+    "reduced": {
+      "joblib_path": "/content/drive/MyDrive/Diamond Dataset/Datasets/DiamondIntel_CatBoost_REDUCED_Best.joblib",
+      "cbm_path": "/content/drive/MyDrive/Diamond Dataset/Datasets/DiamondIntel_CatBoost_REDUCED_Best.cbm",
+      "expects_features": [
+        "Type",
+        "X",
+        "Y",
+        "Z",
+        "Carat",
+        "Clarity",
+        "Color"
+      ],
+      "prediction_interval": {
+        "q90_log": 0.11965257880065706,
+        "q95_log": 0.15735239241968643,
+        "empirical_cov90": 0.9,
+        "empirical_cov95": 0.95
+      },
+      "important_cols": [
+        "Type",
+        "X",
+        "Y",
+        "Z",
+        "Carat",
+        "Clarity",
+        "Color"
+      ],
+      "catboost_params": {
+        "iterations": 3638,
+        "learning_rate": 0.08976994127916818,
+        "depth": 10,
+        "l2_leaf_reg": 4.827627866090003,
+        "random_strength": 1.40414754906368,
+        "bagging_temperature": 0.5543425728698019,
+        "loss_function": "RMSE",
+        "random_seed": 42,
+        "verbose": 0
+      }
+    }
+  },
+  "notes": {
+    "price_leakage": "Price is removed from predictors to prevent leakage.",
+    "prediction_interval_method": "Symmetric residual-based PI on LogPrice using test residuals."
+  }
+}
